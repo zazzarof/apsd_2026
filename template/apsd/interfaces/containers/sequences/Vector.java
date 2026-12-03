@@ -17,7 +17,7 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   default void ShiftLeft(Natural pos,Natural num) {
     ExcIfOutOfBound(pos);
-    ShiftLeft(pos, Size(), num);
+    ShiftLeft(pos, Size().Decrement(), num);
   }
 
   default void ShiftLeft(Natural srt, Natural end, Natural num) {
@@ -63,7 +63,7 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   default void ShiftRight(Natural pos,Natural num) {
     ExcIfOutOfBound(pos);
-    ShiftLeft(pos, Size(), num);
+    ShiftRight(pos, Size().Decrement(), num);
   }
   
   default void ShiftRight(Natural srt, Natural end, Natural num) {

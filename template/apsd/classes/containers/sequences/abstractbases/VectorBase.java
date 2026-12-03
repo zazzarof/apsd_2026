@@ -27,7 +27,7 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
 
   public VectorBase(TraversableContainer<?, Data> con) {
     if(con == null) {
-      throw new NullPointerException("Natural cannot be null!");
+      throw new NullPointerException("Container cannot be null!");
     }
     ArrayAlloc(con.Size());
     final MutableNatural indx = new MutableNatural();
