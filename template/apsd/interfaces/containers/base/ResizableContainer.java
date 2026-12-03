@@ -39,16 +39,15 @@ public interface ResizableContainer<T extends ResizableContainer<T>> extends Rea
     if (dim == null) {
       throw new NullPointerException("Natural cannot be null");
     }
-    if (Size().ToLong() + dim.ToLong() > Capacity().ToLong()) {
+    if (Size().ToLong() + dim.ToLong() >= Capacity().ToLong()) {
       ReallocableContainer.super.Grow(dim);
     }
   }
 
   @Override
   default void Shrink() {
-    if (Capacity().ToLong() > 0L && Size().ToLong() <= (long) (Capacity().ToLong() / THRESHOLD_FACTOR)) {
-      ReallocableContainer.super.Shrink();
+    if (Capacity().ToLong() > 0L && Size().ToLong() * THRESHOLD_FACTOR * SHRINK_FACTOR <= Capacity().ToLong()) {
+    ReallocableContainer.super.Shrink();   
     }
   }
-
 }
