@@ -18,8 +18,8 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
 
   public DynLinearVectorBase() {}
   
-  public DynLinearVectorBase(Natural inicapacity) {
-    super(inicapacity);
+  public DynLinearVectorBase(Natural iniCapacity) {
+    super(iniCapacity);
   }
 
   public DynLinearVectorBase(TraversableContainer<?, Data> con) {
@@ -31,12 +31,12 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   /* Specific member functions of DynLinearVectorBase                         */
   /* ************************************************************************ */  
   @Override 
-  protected void ArrayAlloc(Natural newcapacity) {
-    if (newcapacity == null) {
+  protected void ArrayAlloc(Natural newCapacity) {
+    if (newCapacity == null) {
       throw new NullPointerException("Natural cannot be null!");
     }
     final long MIN_CAPACITY = 1L;
-    super.ArrayAlloc(newcapacity.ToLong() < MIN_CAPACITY ? Natural.Of(MIN_CAPACITY) : newcapacity);
+    super.ArrayAlloc(newCapacity.ToLong() < MIN_CAPACITY ? Natural.Of(MIN_CAPACITY) : newCapacity);
   }
 
   /* ************************************************************************ */
@@ -59,14 +59,41 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
   /* ************************************************************************ */
   /* Override specific member functions from ReallocableContainer             */
   /* ************************************************************************ */
+  @Override 
+  public void Realloc(Natural newCapacity) {
+    if (newCapacity == null) {
+      throw new NullPointerException("Natural cannot be null!");
+    }
+    super.Realloc(newCapacity);
+    size = Math.min(size, newCapacity.ToLong());
+  }
 
-  Realloc
 
   /* ************************************************************************ */
   /* Override specific member functions from ResizableContainer               */
   /* ************************************************************************ */
+  @Override
+  public void Expand(Natural newSize) {
+    if (newSize == null) {
+      throw new NullPointerException("Natural cannot be null!");
+    }
+    Grow(newSize);              
+    size += newSize.ToLong();
+  }
 
-  // Expand
-  // Reduce
-
+  @Override
+  public void Reduce(Natural newSize) {
+    if (newSize == null) {
+    throw new NullPointerException("Natural cannot be null!");
+    }
+    long n = newSize.ToLong();
+    if (n > size) {
+      throw new IllegalArgumentException("Cannot reduce more than the current size!");
+    }
+    for (long i = size - n; i < size; i++) {
+      arr[(int) i] = null;  // cancella gli elementi rimossi
+    }
+    size -= n;
+    Shrink();
+  }
 }

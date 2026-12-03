@@ -20,8 +20,8 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
   public VectorBase() {
     ArrayAlloc(Natural.ZERO);
   }
-  public VectorBase(Natural inisize) {
-    ArrayAlloc(inisize);
+  public VectorBase(Natural iniSize) {
+    ArrayAlloc(iniSize);
   }
 
   public VectorBase(TraversableContainer<?, Data> con) {

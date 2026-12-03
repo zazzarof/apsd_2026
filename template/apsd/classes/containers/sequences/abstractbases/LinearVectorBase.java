@@ -13,8 +13,8 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
   /* ************************************************************************ */
   public LinearVectorBase() {}
 
-  public LinearVectorBase(Natural inisize) {
-    super(inisize);
+  public LinearVectorBase(Natural iniSize) {
+    super(iniSize);
   }
 
   public LinearVectorBase(TraversableContainer<?, Data> con) {
