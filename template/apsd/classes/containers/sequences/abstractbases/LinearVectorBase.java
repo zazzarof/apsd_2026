@@ -24,7 +24,7 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
   /* ************************************************************************ */
   /* Override specific member functions from ReallocableContainer             */
   /* ************************************************************************ */
-
+  @Override 
   public void Realloc(Natural newSize) {
     if (newSize == null) {
       throw new NullPointerException("Natural cannot be null!");
@@ -38,7 +38,7 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
-
+  @Override 
   public Data GetAt(Natural indx) {
     return arr[(int) ExcIfOutOfBound(indx)];
   }
@@ -46,8 +46,8 @@ abstract public class LinearVectorBase<T extends LinearVectorBase<T, Data>, Data
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
-
-  public void SetAt(Natural indx, Data dat) {
+  @Override
+  public void SetAt(Data dat, Natural indx) {
     arr[(int) ExcIfOutOfBound(indx)] = dat;
   }
 }
