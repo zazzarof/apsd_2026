@@ -165,6 +165,7 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
       }
       cur--;
     }
+  }
 
   @Override
   public MutableBackwardIterator<Data> BIterator() { 
