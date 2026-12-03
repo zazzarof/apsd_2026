@@ -72,10 +72,104 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
   /* Override specific member functions from IterableContainer                */
   /* ************************************************************************ */
 
-  // VectorFIterator
-  // FIterator
-  // VectorBIterator
-  // BIterator
+  protected class VectorFIterator implements MutableForwardIterator<Data> {
+    protected long cur = 0L;
+
+    @Override
+    public boolean IsValid() { 
+      return cur < Size().ToLong(); 
+    }
+
+    @Override
+    public void Reset() {
+     cur = 0L; 
+    }
+
+    @Override
+    public Data GetCurrent() {
+      if (!IsValid()) {
+        throw new IllegalStateException("Iterator is not valid");
+      }
+      return GetAt(Natural.Of(cur));
+    }
+
+    @Override
+    public void SetCurrent(Data dat) {
+      if (!IsValid()) {
+        throw new IllegalStateException("Iterator is not valid");
+      }
+      SetAt(dat, Natural.Of(cur));
+    }
+
+    @Override
+    public Data DataNNext() {
+      Data dat = GetCurrent();
+      cur++;
+      return dat;
+    }
+
+    @Override
+    public void Next() {
+      if (!IsValid()) { 
+        throw new IllegalStateException("Iterator is not valid");
+      }
+      cur++;
+    }
+  } 
+
+  @Override
+  public MutableForwardIterator<Data> FIterator() { 
+    return new VectorFIterator(); 
+  }
+
+  protected class VectorBIterator implements MutableBackwardIterator<Data> {
+    protected long cur = Size().ToLong() - 1L;
+
+    @Override
+    public boolean IsValid() { 
+      return cur >= 0L && cur < Size().ToLong(); 
+    }
+
+    @Override
+    public void Reset() {
+      cur = Size().ToLong() - 1L; 
+    }
+
+    @Override
+    public Data GetCurrent() {
+      if (!IsValid()) {
+        throw new IllegalStateException("Iterator is not valid");
+      }
+      return GetAt(Natural.Of(cur));
+    }
+
+    @Override
+    public void SetCurrent(Data dat) {
+      if (!IsValid()) {
+        throw new IllegalStateException("Iterator is not valid");
+      }
+      SetAt(dat, Natural.Of(cur));
+    }
+
+    @Override
+    public Data DataNPrev() {
+      Data dat = GetCurrent();
+      cur--;
+      return dat;
+    }
+
+    @Override
+    public void Prev() {
+      if (!IsValid()) { 
+        throw new IllegalStateException("Iterator is not valid");
+      }
+      cur--;
+    }
+
+  @Override
+  public MutableBackwardIterator<Data> BIterator() { 
+    return new VectorBIterator(); 
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
