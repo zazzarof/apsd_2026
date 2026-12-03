@@ -15,14 +15,14 @@ public interface InsertableContainer<T extends InsertableContainer<T, Data>, Dat
       if (con == null) {
       return false;
     }
-    return con.FoldForward((dat, acc) -> acc && Insert(dat), true);
+    return con.FoldForward((dat, acc) -> Insert(dat) && acc, true);
   }
 
   default boolean SomeInserted(TraversableContainer<?,Data> con) {
     if (con == null) {
       return false;
     }
-    return con.FoldForward((dat, acc) -> acc || Insert(dat), false);
+    return con.FoldForward((dat, acc) -> Insert(dat) || acc, false);
   }
 
 }

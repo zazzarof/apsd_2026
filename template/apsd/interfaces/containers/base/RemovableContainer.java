@@ -15,14 +15,14 @@ public interface RemovableContainer<T extends RemovableContainer<T,Data>, Data> 
     if (con == null) {
       return false;
     }
-    return con.FoldForward((dat, acc) -> acc && Remove(dat), true);
+    return con.FoldForward((dat, acc) -> Remove(dat) && acc, true);
   }
   
   default boolean SomeRemoved(TraversableContainer<?,Data> con) {
     if (con == null) {
       return false;
     }
-    return con.FoldForward((dat, acc) -> acc || Remove(dat), false);
+    return con.FoldForward((dat, acc) -> Remove(dat) || acc, false);
   }
 
 }

@@ -63,7 +63,7 @@ public interface DynVector<T extends DynVector<T,Data>, Data> extends ResizableC
     }
     long len = end - start + 1L;
     T sub = Empty();
-    sub.Realloc(Natural.Of(len));
+    sub.Expand(Natural.Of(len));
     for (long i = 0L; i < len; i++) {
       sub.SetAt(GetAt(Natural.Of(start + i)), Natural.Of(i));
     }
