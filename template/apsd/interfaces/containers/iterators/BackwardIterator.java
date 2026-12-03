@@ -19,6 +19,9 @@ public interface BackwardIterator<Data> extends Iterator<Data> {
   }
 
   default void Prev(Natural steps) {
+    if (steps == null) {
+      throw new NullPointerException("Natural cannot be null");
+    }
     Prev(steps.ToLong());
   }
 

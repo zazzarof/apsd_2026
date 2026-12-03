@@ -15,7 +15,6 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
   /* ************************************************************************ */
   /* Fields and constructors                                                  */
   /* ************************************************************************ */
-
   protected Data[] arr = null;
   
   public VectorBase() {
