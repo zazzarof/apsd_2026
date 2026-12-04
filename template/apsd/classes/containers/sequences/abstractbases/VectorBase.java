@@ -31,7 +31,7 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
     ArrayAlloc(con.Size());
     final MutableNatural indx = new MutableNatural();
     con.TraverseForward(dat -> {
-      SetAt(dat, indx.GetNIncrement());
+      arr[(int) indx.GetLongNIncrement()] = dat;
       return false;
     });
   }
@@ -41,16 +41,13 @@ abstract public class VectorBase<T extends VectorBase<T,Data>, Data> implements 
   /* ************************************************************************ */
   @SuppressWarnings("unchecked")
   protected void ArrayAlloc(Natural newSize) {
-    if (newSize == null) {
-    throw new NullPointerException("Natural cannot be null!");
-  }
     long size = newSize.ToLong();
     if (size > Integer.MAX_VALUE) {
       throw new ArithmeticException("Overflow: size cannot exceed Integer.MAX_VALUE");
     }
     arr = (Data[]) new Object[(int) size];
   }
-
+  
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */

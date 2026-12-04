@@ -91,7 +91,7 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
       throw new IllegalArgumentException("Cannot reduce more than the current size!");
     }
     for (long i = size - n; i < size; i++) {
-      arr[(int) i] = null;  // cancella gli elementi rimossi
+      arr[(int) i] = null;
     }
     size -= n;
     Shrink();

@@ -47,7 +47,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
-  @Override
+  /*@Override
   public Data GetAt(long indx) {
     
   }
@@ -55,10 +55,10 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
-  @Override
+  /*@Override
   public void SetAt(long indx, Data value) {
   
-  }
+  }  */
 
   /* ************************************************************************ */
   /* Specific member functions of Vector                                      */
