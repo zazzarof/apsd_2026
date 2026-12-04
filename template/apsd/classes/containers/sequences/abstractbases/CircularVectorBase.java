@@ -27,7 +27,7 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* Specific member functions of CircularVectorBase                          */
   /* ************************************************************************ */
   @Override 
-  public void ArrayAlloc(Natural size) {
+  protected void ArrayAlloc(Natural size) {
     super.ArrayAlloc(size);
     start = 0L;
   }
@@ -35,30 +35,35 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
   /* Override specific member functions from ReallocableContainer             */
   /* ************************************************************************ */
-  @Override 
-  public void Realloc(Natural size) {
-    if (size == null) {
+  @Override
+  public void Realloc(Natural newsize) {
+    if(newsize == null) { 
       throw new NullPointerException("Natural cannot be null!");
     }
     Data[] oldarr = arr;
-    ArrayAlloc(size);
+    long oldstart = start;
+    long minsize = Math.min(Size().ToLong(), newsize.ToLong());
+    ArrayAlloc(newsize);
+    for (long i = 0; i < minsize; i++) {
+      arr[(int) i] = oldarr[(int) ((oldstart + i) % oldarr.length)];
+    }
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
-  /*@Override
-  public Data GetAt(long indx) {
-    
+  @Override
+  public Data GetAt(Natural indx) {
+    return arr[(int) ((start + ExcIfOutOfBound(indx)) % arr.length)];
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
-  /*@Override
-  public void SetAt(long indx, Data value) {
-  
-  }  */
+  @Override
+  public void SetAt(Data dat, Natural indx) {
+    arr[(int) ((start + ExcIfOutOfBound(indx)) % arr.length)] = dat;
+  } 
 
   /* ************************************************************************ */
   /* Specific member functions of Vector                                      */
