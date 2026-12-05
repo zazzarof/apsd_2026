@@ -82,6 +82,9 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
         Natural natrdr = Natural.Of(rdr);
         SetAt(GetAt(natrdr), Natural.Of(wrt));
       }
+      for (wrt = 0L; wrt < len; wrt++) {
+        SetAt(null, Natural.Of(wrt));
+      }
       start = (start + num.ToLong()) % arr.length;
       for (wrt = size - len; wrt < size; wrt++) {
         SetAt(null, Natural.Of(wrt));
@@ -102,6 +105,9 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     if (len > size - idx) { len = size - idx; }
     long wrk = (len < idx) ? idx : len;
     if (wrk < size - idx) {
+      for (long wrt = size - len; wrt < size; wrt++) {
+        SetAt(null, Natural.Of(wrt));
+      }
       start = (start + arr.length - (len % arr.length)) % arr.length;
       for (long wrt = 0L, rdr = len; wrt < idx; wrt++, rdr++) {
         SetAt(GetAt(Natural.Of(rdr)), Natural.Of(wrt));

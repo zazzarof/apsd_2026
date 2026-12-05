@@ -81,6 +81,9 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
     if (newSizeLong > size) {
       throw new ArithmeticException("New size cannot be greater than current size!");
     }
+    for (long i = size - newSizeLong; i < size; i++) {
+      arr[(int) ((start + i) % arr.length)] = null;
+    }
     size -= newSizeLong;
     DynVector.super.Shrink();
   }
