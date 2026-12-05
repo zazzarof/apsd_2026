@@ -70,12 +70,47 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
   @Override
   public void ShiftLeft(Natural pos, Natural num) {
-
+    if (pos == null || num == null) { throw new NullPointerException("Natural cannot be null!"); }
+    long idx = pos.ToLong();
+    long len = num.ToLong();
+    long size = Size().ToLong();
+    long wrk = (len < idx) ? idx : len;
+    if (wrk < size - idx) {
+      long wrt = idx - 1;
+      long rdr = wrt - len;
+      for (; 0 <= rdr; rdr--, wrt--) {
+        Natural natrdr = Natural.Of(rdr);
+        SetAt(GetAt(natrdr), Natural.Of(wrt));
+      }
+      start = (start + num.ToLong()) % arr.length;
+      for (wrt = size - len; wrt < size; wrt++) {
+        SetAt(null, Natural.Of(wrt));
+      }
+    } else {
+      super.ShiftLeft(pos, num);
+    }
   }
 
   @Override
   public void ShiftRight(Natural pos, Natural num) {
-
+    if (pos == null || num == null) { throw new NullPointerException("Natural cannot be null!"); }
+    long idx = pos.ToLong();
+    long len = num.ToLong();
+    long size = Size().ToLong();
+    if (idx >= size) { ExcIfOutOfBound(pos); }
+    if (len == 0L) { return; }
+    if (len > size - idx) { len = size - idx; }
+    long wrk = (len < idx) ? idx : len;
+    if (wrk < size - idx) {
+      start = (start + arr.length - (len % arr.length)) % arr.length;
+      for (long wrt = 0L, rdr = len; wrt < idx; wrt++, rdr++) {
+        SetAt(GetAt(Natural.Of(rdr)), Natural.Of(wrt));
+      }
+      for (long wrt = idx; wrt < idx + len; wrt++) {
+        SetAt(null, Natural.Of(wrt));
+      }
+    } else {
+      super.ShiftRight(pos, num);
+    }
   }
-
 }
