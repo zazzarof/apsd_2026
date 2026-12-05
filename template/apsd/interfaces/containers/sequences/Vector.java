@@ -17,34 +17,30 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   default void ShiftLeft(Natural pos,Natural num) {
     ExcIfOutOfBound(pos);
-    ShiftLeft(pos, Size().Decrement(), num);
+    ShiftLeft(pos, Size(), num);
   }
 
   default void ShiftLeft(Natural srt, Natural end, Natural num) {
-  if (num == null) {
-    throw new NullPointerException("Natural cannot be null!");
-  }
-  long s = ExcIfOutOfBound(srt);
-  long e = ExcIfOutOfBound(end);
-  if (s > e) {
-    throw new IllegalArgumentException("Start index cannot be greater than end index!");
-  }
-
-  long step = num.ToLong();
-  if (step > 0L) {
-    long w = Math.max(0L, s - step);
-    long r = w + step;
-    while (r <= e) {
-      SetAt(GetAt(Natural.Of(r)), Natural.Of(w));
-      w++;
-      r++;
+    if (end == null || num == null) {
+      throw new NullPointerException("Natural cannot be null!");
     }
-    // azzera solo la parte dell'intervallo rimasta libera
-    for (long i = Math.max(s, e - step + 1); i <= e; i++) {
+    long size = Size().ToLong();
+    long s = ExcIfOutOfBound(srt);
+    long e = end.ToLong();              // end può valere size
+    if (e > size) {
+      throw new IndexOutOfBoundsException("End index out of bounds: " + e);
+    }
+    if (s > e) {
+      throw new IllegalArgumentException("Start index cannot be greater than end index!");
+    }
+    long step = Math.min(num.ToLong(), size);
+    for (long r = Math.max(s, step); r < e; r++) {
+      SetAt(GetAt(Natural.Of(r)), Natural.Of(r - step));
+    }
+    for (long i = Math.max(s, e - step); i < e; i++) {
       SetAt(null, Natural.Of(i));
     }
   }
-}
 
   default void ShiftFirstLeft() {
     ShiftLeft(Natural.ZERO);
@@ -63,34 +59,30 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   default void ShiftRight(Natural pos,Natural num) {
     ExcIfOutOfBound(pos);
-    ShiftRight(pos, Size().Decrement(), num);
+    ShiftRight(pos, Size(), num);
   }
   
   default void ShiftRight(Natural srt, Natural end, Natural num) {
-  if (num == null) {
-    throw new NullPointerException("Natural cannot be null!");
-  }
-  long size = Size().ToLong();
-  long s = ExcIfOutOfBound(srt);
-  long e = ExcIfOutOfBound(end);
-  if (s > e) {
-    throw new IllegalArgumentException("Start index cannot be greater than end index!");
-  }
-
-  long step = num.ToLong();
-  if (step > 0L) {
-    // gli elementi con i + step >= size escono dal vettore e si perdono
-    long last = Math.min(e, size - 1L - step);
-    for (long i = last; i >= s; i--) {
+    if (end == null || num == null) {
+      throw new NullPointerException("Natural cannot be null!");
+    }
+    long size = Size().ToLong();
+    long s = ExcIfOutOfBound(srt);
+    long e = end.ToLong();
+    if (e > size) {
+      throw new IndexOutOfBoundsException("End index out of bounds: " + e);
+    }
+    if (s > e) {
+      throw new IllegalArgumentException("Start index cannot be greater than end index!");
+    }
+    long step = Math.min(num.ToLong(), size);
+    for (long i = Math.min(e - 1L, size - 1L - step); i >= s; i--) {
       SetAt(GetAt(Natural.Of(i)), Natural.Of(i + step));
     }
-    // azzera solo la parte dell'intervallo rimasta libera
-    long clearEnd = (step <= e - s) ? s + step - 1L : e;
-    for (long i = s; i <= clearEnd; i++) {
+    for (long i = s; i < Math.min(e, s + step); i++) {
       SetAt(null, Natural.Of(i));
     }
   }
-}
 
   default void ShiftFirstRight() {
     ShiftRight(Natural.ZERO);
