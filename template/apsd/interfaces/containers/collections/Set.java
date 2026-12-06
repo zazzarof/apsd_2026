@@ -16,7 +16,7 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
     if (set == this) {
       return true;
     }
-    if (Size() != set.Size()) {
+    if (!Size().equals(set.Size())) {
       return false;
     }
     return !TraverseForward(dat -> !set.Exists(dat));
