@@ -16,6 +16,7 @@ abstract public class DynCircularVectorBase<T extends DynCircularVectorBase<T, D
   protected long size = 0L;
   
   public DynCircularVectorBase() {}
+  
   public DynCircularVectorBase(Natural inicapacity) {
     super(inicapacity);
   }

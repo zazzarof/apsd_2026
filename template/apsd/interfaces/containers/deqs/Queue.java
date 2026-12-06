@@ -1,31 +1,43 @@
 package apsd.interfaces.containers.deqs;
 
-// import apsd.interfaces.containers.base.ClearableContainer;
-// import apsd.interfaces.containers.base.InsertableContainer;
+import apsd.interfaces.containers.base.ClearableContainer;
+import apsd.interfaces.containers.base.InsertableContainer;
 
-public interface Queue<T, Data> {
+public interface Queue<T extends Queue<T, Data>, Data> extends ClearableContainer<T>, InsertableContainer<T, Data> {
   // Must extend ClearableContainer and InsertableContainer.
   // T must have a recursive bound.
 
   /* ************************************************************************ */
   /* Specific member functions of Queue                                       */
   /* ************************************************************************ */
+  Data Head();
+  
+  void Dequeue();
 
-  // Head
-  // Dequeue
-  // HeadNDequeue
-  // Enqueue
+  default Data HeadNDequeue() {
+    Data head = Head();
+    Dequeue();
+    return head;
+  }
+
+  void Enqueue(Data dat);
 
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
-
-  // Clear
+  @Override 
+  default void Clear() { 
+    while (!IsEmpty()) {
+      Dequeue();
+    }
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableContainer              */
   /* ************************************************************************ */
-
-  // Insert
-
+  @Override 
+  default boolean Insert(Data dat) { 
+    Enqueue(dat);
+    return true;
+  }
 }
