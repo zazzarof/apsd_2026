@@ -9,8 +9,17 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
   /* ************************************************************************ */
   /* Specific member functions of Set                                         */
   /* ************************************************************************ */
-  default boolean IsEqual(Set<T, Data> set) { 
-
+  default boolean IsEqual(Set<?, Data> set) { 
+    if (set == null) {
+      return false;
+    }
+    if (set == this) {
+      return true;
+    }
+    if (Size() != set.Size()) {
+      return false;
+    }
+    return !TraverseForward(dat -> !set.Exists(dat));
   }
 
   /* ************************************************************************ */
@@ -18,15 +27,21 @@ public interface Set<T extends Set<T, Data>, Data> extends Collection<T, Data> {
   /* ************************************************************************ */
   @Override
   default boolean IsEqual(TraversableContainer<?, Data> con) {
-  
+    if (con instanceof Set<?, ?>) {
+      return IsEqual((Set<?, Data>) con);
+    }
+    return Collection.super.IsEqual(con);
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from Collection                       */
   /* ************************************************************************ */
   @Override 
-  default void Intersection(Collection<T, Data> other) {
-
+  default void Intersection(Collection<?, Data> col) {
+       if (col == null) {
+      Clear();
+    } else if (this != col) {
+      Filter(dat -> col.Exists(dat));
+    }
   }
-
 }

@@ -11,14 +11,16 @@ public interface Chain<T extends Chain<T, Data>, Data> extends Collection<T, Dat
   /* Override specific member functions from RemovableContainer               */
   /* ************************************************************************ */
   @Override
-  default boolean Remove(Data dat) {}
+  default boolean Remove(Data dat) {
+    return RemovableAtSequence.super.Remove(dat);
+  }
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
   @Override 
   default Natural Search(Data dat) { 
-    
+    return RemovableAtSequence.super.Search(dat);
   }
 
 }

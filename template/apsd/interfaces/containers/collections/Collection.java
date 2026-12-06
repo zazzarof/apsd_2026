@@ -43,7 +43,7 @@ public interface Collection<T extends Collection<T, Data>, Data> extends Clearab
     return modified;
   }
 
-  default void Union(Collection<T, Data> col) {
+  default void Union(Collection<?, Data> col) {
      if (col != null && col != this) {
       col.TraverseForward(dat -> {
         InsertIfAbsent(dat);

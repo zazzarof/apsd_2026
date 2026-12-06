@@ -12,6 +12,6 @@ public interface List<T extends List<T, Data>, Data> extends Chain<T, Data>, Mut
   /* ************************************************************************ */
   @Override 
   default boolean Insert(Data dat) {
-    
+    return InsertableAtSequence.super.Insert(dat);
   }
 }
