@@ -1,5 +1,7 @@
 package apsd.classes.containers.collections.concretecollections.bases;
 
+import java.util.Objects;
+
 import apsd.classes.containers.sequences.Vector;
 import apsd.classes.utilities.Box;
 import apsd.classes.utilities.MutableNatural;
@@ -41,29 +43,41 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     public ListFRefIterator() {}
 
-    public ListFRefIterator(Box<LLNode<Data>> cur) { this.cur = cur; }
+    public ListFRefIterator(Box<LLNode<Data>> cur) { 
+      this.cur = cur; 
+    }
 
     @Override 
-    public boolean IsValid() { return !cur.IsNull(); }
+    public boolean IsValid() {
+      return !cur.IsNull();
+    }
 
     @Override 
-    public void Reset() { cur = headref; }
+    public void Reset() {
+      cur = headref; 
+    }
 
     @Override 
     public Box<LLNode<Data>> GetCurrent() {
-      if(!IsValid()) throw new IllegalStateException("Iterator terminated!");
+      if(!IsValid()) {
+        throw new IllegalStateException("Iterator terminated!");
+      }
       return cur;
     }
 
     @Override 
     public void Next() {
-      if(!IsValid()) throw new IllegalStateException("Iterator terminated!");
+      if(!IsValid()) {
+        throw new IllegalStateException("Iterator terminated!");
+      }
       cur = cur.Get().GetNext();
     }
 
     @Override 
     public Box<LLNode<Data>> DataNNext() {
-      if(!IsValid()) throw new IllegalStateException("Iterator terminated!");
+      if(!IsValid()) {
+        throw new IllegalStateException("Iterator terminated!");
+      }
       Box<LLNode<Data>> oldcur = cur;
       cur = cur.Get().GetNext();
       return oldcur;
@@ -90,7 +104,9 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     }
 
     @Override 
-    public boolean IsValid() { return (cur >= 0 && cur < Size().ToLong()); }
+    public boolean IsValid() { 
+      return (cur >= 0 && cur < Size().ToLong()); 
+    }
 
     @Override
     public void Reset() {
@@ -107,19 +123,25 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     @Override 
     public Box<LLNode<Data>> GetCurrent() {
-      if(!IsValid()) throw new IllegalStateException("Iterator terminated!");
+      if(!IsValid()) {
+        throw new IllegalStateException("Iterator terminated!");
+      }
       return arr.GetAt(Natural.Of(cur));
     }
 
     @Override 
     public void Prev(){
-      if(!IsValid()) throw new IllegalStateException("Iterator terminated!");
+      if(!IsValid()) {
+        throw new IllegalStateException("Iterator terminated!");
+      }
       cur--;
     }
 
     @Override 
     public Box<LLNode<Data>> DataNPrev() {
-      if(!IsValid()) throw new IllegalStateException("Iterator terminated!");
+      if(!IsValid()) {
+        throw new IllegalStateException("Iterator terminated!");
+      }
       return arr.GetAt(Natural.Of(cur--));
     }
 
@@ -152,7 +174,20 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
   @Override 
   public boolean Remove(Data dat) {
-    
+    final Box<LLNode<Data>> prev = new Box<>();
+    return FRefIterator().ForEachForward(cur -> {
+      LLNode<Data> node = cur.Get();
+      if (Objects.equals(node.Get(), dat)) {
+        cur.Set(node.GetNext().Get());
+        if (tailref.Get() == node) { 
+          tailref.Set(prev.Get()); 
+        }
+        size.Decrement();
+        return true;
+      }
+      prev.Set(node);
+      return false;
+   });
   }
 
   /* ************************************************************************ */
@@ -164,13 +199,19 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     public ListFIterator() {}
 
     @Override
-    public boolean IsValid() { return itr.IsValid(); }
+    public boolean IsValid() { 
+      return itr.IsValid(); 
+    }
 
     @Override
-    public void Reset() { itr.Reset(); }
+    public void Reset() {
+      itr.Reset(); 
+    }
 
     @Override
-    public Data GetCurrent() { return itr.GetCurrent().Get().Get(); }
+    public Data GetCurrent() { 
+      return itr.GetCurrent().Get().Get(); 
+    }
 
     @Override
     public void SetCurrent(Data dat) {
@@ -178,10 +219,14 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     }
 
     @Override
-    public void Next() { itr.Next(); }
+    public void Next() {
+      itr.Next(); 
+    }
 
     @Override
-    public Data DataNNext() { return itr.DataNNext().Get().Get(); }
+    public Data DataNNext() { 
+      return itr.DataNNext().Get().Get(); 
+    }
   }
   
   @Override 
@@ -195,13 +240,19 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     public ListBIterator() {}
 
     @Override
-    public boolean IsValid() { return itr.IsValid(); }
+    public boolean IsValid() { 
+      return itr.IsValid(); 
+    }
 
     @Override
-    public void Reset() { itr.Reset(); }
+    public void Reset() {
+      itr.Reset(); 
+    }
 
     @Override
-    public Data GetCurrent() { return itr.GetCurrent().Get().Get(); }
+    public Data GetCurrent() { 
+      return itr.GetCurrent().Get().Get(); 
+    }
 
     @Override
     public void SetCurrent(Data dat) {
@@ -209,10 +260,14 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
     }
 
     @Override
-    public void Prev() { itr.Prev(); }
+    public void Prev() { 
+      itr.Prev(); 
+    }
 
     @Override
-    public Data DataNPrev() { return itr.DataNPrev().Get().Get(); }
+    public Data DataNPrev() { 
+      return itr.DataNPrev().Get().Get(); 
+    }
   }
   
   @Override 
@@ -225,19 +280,34 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
   @Override 
   public Data GetFirst() {
-    if (IsEmpty()) throw new IndexOutOfBoundsException("Chain is empty!");
+    if (IsEmpty()) {
+      throw new IndexOutOfBoundsException("Chain is empty!");
+    }
     return headref.Get().Get();
   }
 
   @Override
   public Data GetLast() {
-    if (IsEmpty()) throw new IndexOutOfBoundsException("Chain is empty!");
+    if (IsEmpty()) {
+      throw new IndexOutOfBoundsException("Chain is empty!");
+    }
     return tailref.Get().Get();
   }
 
   @Override 
   public T SubSequence(Natural from, Natural to) {
-
+    long start = ExcIfOutOfBound(from);
+    long end = ExcIfOutOfBound(to);
+    if (start > end) {
+      throw new IllegalArgumentException("From index cannot be greater than to index!");
+    }
+    T sub = Empty();
+    ForwardIterator<Data> itr = FIterator();
+    itr.Next(start);
+    for (long i = start; i <= end; i++) {
+      sub.Insert(itr.DataNNext());
+    }
+    return sub;
   }
 
   /* ************************************************************************ */
@@ -245,18 +315,43 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
   @Override
   public Data AtNRemove(Natural indx) {
-
- 
+    long pos = ExcIfOutOfBound(indx);
+    if (pos == 0L) {
+      return FirstNRemove();
+    }
+    ForwardIterator<Box<LLNode<Data>>> itr = FRefIterator();
+    itr.Next(pos - 1L);
+    LLNode<Data> prev = itr.GetCurrent().Get();
+    Box<LLNode<Data>> cur = prev.GetNext();
+    LLNode<Data> node = cur.Get();
+    cur.Set(node.GetNext().Get());
+    if (tailref.Get() == node) { 
+      tailref.Set(prev); 
+    }
+    size.Decrement();
+    return node.Get();
   }
 
   @Override
   public Data FirstNRemove() { 
-
+    if (IsEmpty()) {
+      throw new IndexOutOfBoundsException("Chain is empty!");
+    }
+    LLNode<Data> node = headref.Get();
+    headref.Set(node.GetNext().Get());
+    if (tailref.Get() == node) { 
+      tailref.Set(null);
+    }
+    size.Decrement();
+    return node.Get();
   }
 
   @Override 
   public Data LastNRemove() {
-
+    if (IsEmpty()) {
+      throw new IndexOutOfBoundsException("Chain is empty!");
+    }
+    return AtNRemove(Size().Decrement());
   }
 
   /* ************************************************************************ */
@@ -264,7 +359,24 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
   @Override
   public boolean Filter(Predicate<Data> fun) {
-
+    boolean removed = false;
+    if (fun != null) {
+      final Box<LLNode<Data>> prev = new Box<>();
+      Box<LLNode<Data>> cur = headref;
+      while (!cur.IsNull()) {
+        LLNode<Data> node = cur.Get();
+        if (!fun.Apply(node.Get())) {
+          cur.Set(node.GetNext().Get());
+          if (tailref.Get() == node) { tailref.Set(prev.Get()); }
+          size.Decrement();       
+          removed = true;
+        } else {
+          prev.Set(node);
+          cur = node.GetNext();
+        }
+      }
+    }
+    return removed;
   }
 
 }
