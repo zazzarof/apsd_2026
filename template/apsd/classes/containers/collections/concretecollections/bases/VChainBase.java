@@ -18,34 +18,32 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
   /* ************************************************************************ */
   /* Fields and constructors                                                  */
   /* ************************************************************************ */
-
   protected DynVector<?, Data> vec = new DynCircularVector<>();
 
   public VChainBase() {}
 
   public VChainBase(TraversableContainer<?, Data> con) {
-    if (con == null) { throw new NullPointerException("TraversableContainer cannot be null!"); }
+    if (con == null) { 
+      throw new NullPointerException("TraversableContainer cannot be null!"); 
+    }
     con.TraverseForward(dat -> { Insert(dat); return false; });
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from Container                        */
   /* ************************************************************************ */
-
   @Override
   public Natural Size() { return vec.Size(); }
 
   /* ************************************************************************ */
   /* Override specific member functions from ClearableContainer               */
   /* ************************************************************************ */
-
   @Override
   public void Clear() { vec.Clear(); }
 
   /* ************************************************************************ */
   /* Override specific member functions from IterableContainer                */
   /* ************************************************************************ */
-
   @Override
   public ForwardIterator<Data> FIterator() { return vec.FIterator(); }
 
@@ -55,7 +53,6 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
-
   @Override
   public Data GetAt(Natural pos) { return vec.GetAt(pos); }
 
@@ -69,7 +66,6 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
   /* ************************************************************************ */
   /* Override specific member functions from RemovableAtSequence              */
   /* ************************************************************************ */
-
   @Override
   public Data AtNRemove(Natural pos) {
     return vec.AtNRemove(pos);
@@ -78,33 +74,25 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
   /* ************************************************************************ */
   /* Override specific member functions from Collection                       */
   /* ************************************************************************ */
-
   @Override
   public boolean Filter(Predicate<Data> fun) {
     long del = 0;
-    if( fun != null) {
+    if (fun != null) {
       MutableForwardIterator<Data> wrt = vec.FIterator();
-      for (; wrt.IsValid(); wrt.Next()){
-        if(!fun.Apply(wrt.GetCurrent())) {
-          del++;
-          wrt.SetCurrent(null);
+      MutableForwardIterator<Data> rdr = vec.FIterator();
+      for (; rdr.IsValid(); rdr.Next()) {
+        Data dat = rdr.GetCurrent();
+        if (fun.Apply(dat)) {
+          wrt.SetCurrent(dat);   // lo tengo: lo scrivo nella prossima posizione libera
+          wrt.Next();
+        } else {
+          del++;                 // lo scarto: scrivo solo il conteggio
         }
       }
       if (del > 0) {
-        wrt.Reset();
-        MutableForwardIterator<Data> rdr = vec.FIterator();
-        for (; rdr.IsValid(); rdr.Next()) {
-          if(rdr.GetCurrent() != null) {
-            Data dat = rdr.GetCurrent();
-            rdr.SetCurrent(null);
-            wrt.SetCurrent(dat);
-            wrt.Next();
-          }
-        }
-        vec.Reduce(Natural.Of(del));
+        vec.Reduce(Natural.Of(del));   // accorcio il vettore degli elementi scartati in fondo
       }
     }
     return (del > 0);
   }
-
 }

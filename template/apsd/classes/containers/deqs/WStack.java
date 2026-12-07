@@ -7,14 +7,14 @@ package apsd.classes.containers.deqs;
 // import apsd.interfaces.containers.deqs.Stack;
 
 /** Object: Wrapper stack implementation. */
-public class WStack<Data> {
+public class WStack<Data> implements Stack<WStack<Data>, Data> {
   // Must implement Stack.
 
   /* ************************************************************************ */
   /* Fields and constructors                                                  */
   /* ************************************************************************ */
-
-  // protected final List<?, Data> lst;
+  protected final List<?, Data> lst;
+  
   // WStack()
   // WStack(List<?, Data> lst)
   // WStack(TraversableContainer<?, Data> con)
