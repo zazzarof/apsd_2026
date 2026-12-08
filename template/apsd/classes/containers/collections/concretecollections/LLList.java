@@ -50,19 +50,22 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
   /* ************************************************************************ */
   @Override 
   public void SetAt(Data dat, Natural indx) {
-    
+    long pos = ExcIfOutOfBound(indx);
+    if (pos == Size().ToLong() - 1) {
+      SetLast(dat);
+    } else {
+      List.super.SetAt(dat, indx);
+    }
   }
 
   @Override
   public void SetFirst(Data dat) {
-    if (dat == null) return;
     if (IsEmpty()) throw new IndexOutOfBoundsException("List is empty!");
     headref.Get().Set(dat);
   }
 
    @Override
   public void SetLast(Data dat) {
-    if (dat == null) return;
     if (IsEmpty()) throw new IndexOutOfBoundsException("List is empty!");
     tailref.Get().Set(dat);
   }
@@ -71,7 +74,6 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
   /* Override specific member functions from InsertableAtSequence             */
   /* ************************************************************************ */
   public void InsertAt(Data dat, Natural pos) {
-    if (dat == null) return;
     if (pos == null) throw new NullPointerException("Natural cannot be null!");
     long idx = pos.ToLong();
     long len = Size().ToLong();
@@ -91,7 +93,6 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
 
    @Override
   public void InsertFirst(Data dat) {
-    if (dat == null) return;
     headref.Set(new LLNode<>(dat, headref.Get()));
     if (tailref.IsNull()) tailref.Set(headref.Get());
     size.Increment();
@@ -99,7 +100,6 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
 
   @Override
   public void InsertLast(Data dat) {
-    if (dat == null) return;
     LLNode<Data> node = new LLNode<>(dat, null);
     if (IsEmpty()) {
       headref.Set(node);
