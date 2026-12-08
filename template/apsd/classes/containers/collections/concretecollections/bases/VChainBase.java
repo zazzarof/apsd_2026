@@ -83,14 +83,14 @@ abstract public class VChainBase<T extends VChainBase<T, Data>, Data> implements
       for (; rdr.IsValid(); rdr.Next()) {
         Data dat = rdr.GetCurrent();
         if (fun.Apply(dat)) {
-          wrt.SetCurrent(dat);   // lo tengo: lo scrivo nella prossima posizione libera
+          wrt.SetCurrent(dat);   
           wrt.Next();
         } else {
-          del++;                 // lo scarto: scrivo solo il conteggio
+          del++;                 
         }
       }
       if (del > 0) {
-        vec.Reduce(Natural.Of(del));   // accorcio il vettore degli elementi scartati in fondo
+        vec.Reduce(Natural.Of(del));  
       }
     }
     return (del > 0);

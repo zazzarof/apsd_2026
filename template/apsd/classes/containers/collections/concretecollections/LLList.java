@@ -48,10 +48,12 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
   /* ************************************************************************ */
   /* Override specific member functions from MutableSequence                  */
   /* ************************************************************************ */
-  @Override 
+  @Override
   public void SetAt(Data dat, Natural indx) {
     long pos = ExcIfOutOfBound(indx);
-    if (pos == Size().ToLong() - 1) {
+    if (pos == 0L) {
+      SetFirst(dat);
+    } else if (pos == Size().ToLong() - 1) {
       SetLast(dat);
     } else {
       List.super.SetAt(dat, indx);
@@ -60,41 +62,52 @@ public class LLList<Data> extends LLChainBase<LLList<Data>, Data> implements Lis
 
   @Override
   public void SetFirst(Data dat) {
-    if (IsEmpty()) throw new IndexOutOfBoundsException("List is empty!");
+    if (IsEmpty()) {
+      throw new IndexOutOfBoundsException("List is empty!");
+    }
     headref.Get().Set(dat);
   }
 
-   @Override
+  @Override
   public void SetLast(Data dat) {
-    if (IsEmpty()) throw new IndexOutOfBoundsException("List is empty!");
+    if (IsEmpty()) {
+      throw new IndexOutOfBoundsException("List is empty!");
+    }
     tailref.Get().Set(dat);
   }
 
   /* ************************************************************************ */
   /* Override specific member functions from InsertableAtSequence             */
   /* ************************************************************************ */
-  public void InsertAt(Data dat, Natural pos) {
-    if (pos == null) throw new NullPointerException("Natural cannot be null!");
-    long idx = pos.ToLong();
+  @Override 
+  public void InsertAt(Data dat, Natural indx) {
+    if (indx == null) {
+      throw new NullPointerException("Natural cannot be null!");
+    }
+    long pos = indx.ToLong();
     long len = Size().ToLong();
-    if (idx > len) throw new IndexOutOfBoundsException("Index out of bounds: " + pos + "!");
-    if (idx == 0) {
+    if (pos > len) {
+      throw new IndexOutOfBoundsException("Index out of bounds: " + indx + "!");
+    }
+    if (pos == 0L) {
       InsertFirst(dat);
-    } else if (idx == len) {
+    } else if (pos == len) {
       InsertLast(dat);
     } else {
       ForwardIterator<Box<LLNode<Data>>> it = FRefIterator();
-      it.Next(idx);
+      it.Next(pos);
       Box<LLNode<Data>> cur = it.GetCurrent();
       cur.Set(new LLNode<>(dat, cur.Get()));
       size.Increment();
     }
   }
 
-   @Override
+  @Override
   public void InsertFirst(Data dat) {
     headref.Set(new LLNode<>(dat, headref.Get()));
-    if (tailref.IsNull()) tailref.Set(headref.Get());
+    if (tailref.IsNull()) {
+      tailref.Set(headref.Get());
+    }
     size.Increment();
   }
 
