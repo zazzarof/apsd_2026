@@ -88,14 +88,19 @@ public class WStack<Data> implements Stack<WStack<Data>, Data> {
 
   @Override
   public void SwapTop(Data dat) {
-    if (!lst.IsEmpty()) {
+    if (lst.IsEmpty()) {
+      lst.InsertFirst(dat);
+    } else {
       lst.SetFirst(dat);
     }
   }
 
   @Override
   public Data TopNSwap(Data dat) {
-    if (lst.IsEmpty()) { return null; }
+    if (lst.IsEmpty()) {
+      lst.InsertFirst(dat);
+      return null;
+    }
     Data top = lst.GetFirst();
     lst.SetFirst(dat);
     return top;
