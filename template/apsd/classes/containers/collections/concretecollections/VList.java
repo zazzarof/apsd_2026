@@ -47,6 +47,7 @@ public class VList<Data> extends VChainBase<VList<Data>, Data> implements List<V
   /* ************************************************************************ */
   @Override 
   public void SetAt(Data dat, Natural indx) {
+    if (dat == null) return;
     vec.SetAt(dat, indx);
   }
 
@@ -55,7 +56,7 @@ public class VList<Data> extends VChainBase<VList<Data>, Data> implements List<V
   /* ************************************************************************ */
   @Override 
   public void InsertAt(Data dat, Natural indx) {
+    if (dat == null) return;
     vec.InsertAt(dat, indx);
   }
-
 }

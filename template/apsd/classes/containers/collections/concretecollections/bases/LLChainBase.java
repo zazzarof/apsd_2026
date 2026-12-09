@@ -174,6 +174,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
   @Override 
   public boolean Remove(Data dat) {
+    if (dat == null) return false;
     final Box<LLNode<Data>> prev = new Box<>();
     return FRefIterator().ForEachForward(cur -> {
       LLNode<Data> node = cur.Get();
@@ -215,6 +216,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     @Override
     public void SetCurrent(Data dat) {
+      if (dat == null) return;
       itr.GetCurrent().Get().Set(dat);
     }
 
@@ -256,6 +258,7 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
     @Override
     public void SetCurrent(Data dat) {
+      if (dat == null) return;
       itr.GetCurrent().Get().Set(dat);
     }
 

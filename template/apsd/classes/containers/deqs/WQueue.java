@@ -88,6 +88,7 @@ public class WQueue<Data> implements Queue<WQueue<Data>, Data> {
 
   @Override 
   public void Enqueue(Data dat) {
+    if (dat == null) return;
     lst.InsertLast(dat);
   }
 }
