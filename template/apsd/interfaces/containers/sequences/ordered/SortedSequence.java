@@ -1,10 +1,10 @@
 package apsd.interfaces.containers.sequences.ordered;
 
-// import apsd.classes.utilities.Natural;
-// import apsd.interfaces.containers.base.ordered.SortedIterableContainer;
+import apsd.classes.utilities.Natural;
+import apsd.interfaces.containers.base.ordered.SortedIterableContainer;
 
 /** Interface: OrderedSequence & SortedIterableContainer. */
-public interface SortedSequence<T, Data> {
+public interface SortedSequence<T extends SortedSequence<T, Data>, Data extends Comparable<Data>> extends OrderedSequence<T, Data>, SortedIterableContainer<T, Data> {
   // Must extend OrderedSequence and SortedIterableContainer.
   // T must have a recursive bound.
   // Data must extend Comparable.
@@ -12,29 +12,36 @@ public interface SortedSequence<T, Data> {
   /* ************************************************************************ */
   /* Override specific member functions from MembershipContainer              */
   /* ************************************************************************ */
-
-  // Exists
+  @Override
+  default boolean Exists(Data dat) {}
 
   /* ************************************************************************ */
   /* Override specific member functions from OrderedContainer                 */
   /* ************************************************************************ */
+  @Override
+  default Data Min() {}
 
-  // Min
-  // Max
-  // Predecessor
-  // Successor
+  @Override
+  default Data Max() {}
+
+  @Override
+  default Data Predecessor(Data dat) {}
+
+  @Override
+  default Data Successor(Data dat) {}
 
   /* ************************************************************************ */
   /* Override specific member functions from Sequence                         */
   /* ************************************************************************ */
-
-  // Search
+  @Override
+  default Natural Search(Data dat) { }
 
   /* ************************************************************************ */
   /* Override specific member functions from OrderedSequence                  */
   /* ************************************************************************ */
+  @Override
+  default Natural SearchPredecessor(Data dat) {}
 
-  // SearchPredecessor
-  // SearchSuccessor
-
+  @Override
+  default Natural SearchSuccessor(Data dat) {}
 }
