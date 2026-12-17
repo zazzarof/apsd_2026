@@ -11,20 +11,43 @@ public interface OrderedRemovableContainer<T extends OrderedRemovableContainer<T
   /* ************************************************************************ */
   /* Specific member functions of OrderedRemovableContainer                   */
   /* ************************************************************************ */
-  default void RemoveMin() { }
+  default void RemoveMin() { 
+    MinNRemove();
+  }
 
-  default Data MinNRemove() { }
+  default Data MinNRemove() {
+    Data min = Min();
+    if (min != null) Remove(min);
+    return min;
+   }
 
-  default void RemoveMax() { }
+  default void RemoveMax() { 
+    MaxNRemove();
+  }
   
-  default Data MaxNRemove() { }
+  default Data MaxNRemove() { 
+    Data max = Max();
+    if (max != null) Remove(max);
+    return max;
+  }
 
-  default void RemovePredecessor(Data dat) { }
+  default void RemovePredecessor(Data dat) { 
+    PredecessorNRemove(dat);
+  }
 
-  default Data PredecessorNRemove(Data dat) { }
+  default Data PredecessorNRemove(Data dat) {
+    Data pred = Predecessor(dat);
+    if (pred != null) Remove(pred);
+    return pred;
+   }
   
-  default void RemoveSuccessor(Data dat) { }
+  default void RemoveSuccessor(Data dat) { 
+    SuccessorNRemove(dat);
+  }
 
-  default Data SuccessorNRemove(Data dat) { }
-
+  default Data SuccessorNRemove(Data dat) {
+    Data succ = Successor(dat);
+    if (succ != null) Remove(succ);
+    return succ;
+  }
 }

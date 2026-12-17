@@ -11,11 +11,33 @@ public interface OrderedTraversableContainer<T extends OrderedTraversableContain
   /* ************************************************************************ */
   /* Specific member functions of OrderedTraversableContainer                 */
   /* ************************************************************************ */
-  default Data Min() { }
+  default Data Min() {
+    return FoldForward((cur, best) ->
+    (cur != null && (best == null || cur.compareTo(best) < 0)) ? cur : best,
+    null);
+  }
 
-  default Data Max() { }
+  default Data Max() {
+    return FoldForward((cur, best) ->
+    (cur != null && (best == null || cur.compareTo(best) > 0)) ? cur : best,
+    null);
+  }
   
-  default Data Predecessor(Data dat) { }
+  default Data Predecessor(Data dat) {
+    if (dat == null) {
+      return null;
+    }
+    return FoldForward((cur, best) ->
+    (cur != null && cur.compareTo(dat) < 0 && (best == null || cur.compareTo(best) > 0)) ? cur : best,
+    null);
+  }
   
-  default Data Successor(Data dat) { }
+  default Data Successor(Data dat) {
+    if (dat == null) {
+      return null;
+    }
+    return FoldForward((cur, best) ->
+    (cur != null && cur.compareTo(dat) > 0 && (best == null || cur.compareTo(best) < 0)) ? cur : best,
+    null);
+  }
 }

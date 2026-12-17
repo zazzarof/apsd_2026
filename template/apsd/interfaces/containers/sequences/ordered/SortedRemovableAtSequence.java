@@ -12,14 +12,24 @@ public interface SortedRemovableAtSequence<T extends SortedRemovableAtSequence<T
   /* Override specific member functions from OrderedRemovableContainer        */
   /* ************************************************************************ */
   @Override
-  default Data MinNRemove() {}
+  default Data MinNRemove() {
+    return IsEmpty() ? null : FirstNRemove();
+  }
 
   @Override
-  default Data MaxNRemove() {}
-  
-  @Override
-  default Data PredecessorNRemove(Data dat) {}
+  default Data MaxNRemove() {
+    return IsEmpty() ? null : LastNRemove();
+  }
 
   @Override
-  default Data SuccessorNRemove(Data dat) {}
+  default Data PredecessorNRemove(Data dat) {
+    Natural pos = SearchPredecessor(dat);
+    return pos == null ? null : AtNRemove(pos);
+  }
+
+  @Override
+  default Data SuccessorNRemove(Data dat) {
+    Natural pos = SearchSuccessor(dat);
+    return pos == null ? null : AtNRemove(pos);
+  }
 }
