@@ -36,11 +36,11 @@ public interface InsertableAtSequence<T extends InsertableAtSequence<T,Data>, Da
   /* ************************************************************************ */
   @Override 
   default T SubSequence(Natural from,Natural to) {
-    long start = ExcIfOutOfBound(from);
-    long end = ExcIfOutOfBound(to);
-    if (start > end) {
-      throw new IllegalArgumentException("Invalid range: from (" + start + ") > to (" + end + ")");
+    if (!IsInBound(from) || !IsInBound(to) || from.compareTo(to) > 0) {
+      return Empty(); 
     }
+    long start = from.ToLong();
+    long end = to.ToLong();
     T sub = Empty();
     for (long i = start; i <= end; i++) {
       sub.InsertLast(GetAt(Natural.Of(i)));

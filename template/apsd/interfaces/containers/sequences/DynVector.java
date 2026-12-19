@@ -56,11 +56,11 @@ public interface DynVector<T extends DynVector<T,Data>, Data> extends ResizableC
   /* ************************************************************************ */
   @Override   
   default T SubSequence(Natural from,Natural to) {
-    long start = ExcIfOutOfBound(from);
-    long end = ExcIfOutOfBound(to);
-    if(start > end) {
-      throw new IllegalArgumentException("From index cannot be greater than to index!");
+    if (!IsInBound(from) || !IsInBound(to) || from.compareTo(to) > 0) {
+      return Empty(); 
     }
+    long start = from.ToLong();
+    long end = to.ToLong();
     long len = end - start + 1L;
     T sub = Empty();
     sub.Expand(Natural.Of(len));

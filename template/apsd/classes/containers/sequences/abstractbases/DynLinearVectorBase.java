@@ -88,7 +88,7 @@ abstract public class DynLinearVectorBase<T extends DynLinearVectorBase<T, Data>
     }
     long n = newSize.ToLong();
     if (n > size) {
-      throw new IllegalArgumentException("Cannot reduce more than the current size!");
+      throw new ArithmeticException("Cannot reduce more than the current size!");
     }
     for (long i = size - n; i < size; i++) {
       arr[(int) i] = null;

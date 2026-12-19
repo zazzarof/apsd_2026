@@ -70,7 +70,9 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
   /* ************************************************************************ */
   @Override
   public void ShiftLeft(Natural pos, Natural num) {
-    if (pos == null || num == null) { throw new NullPointerException("Natural cannot be null!"); }
+    if (pos == null || num == null) { 
+      throw new NullPointerException("Natural cannot be null!");
+    }
     long idx = pos.ToLong();
     long len = num.ToLong();
     long size = Size().ToLong();
@@ -96,12 +98,21 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
 
   @Override
   public void ShiftRight(Natural pos, Natural num) {
-    if (pos == null || num == null) { throw new NullPointerException("Natural cannot be null!"); }
+    if (pos == null || num == null) { 
+      throw new NullPointerException("Natural cannot be null!");
+     }
     long idx = pos.ToLong();
     long len = num.ToLong();
     long size = Size().ToLong();
-    if (idx >= size) { ExcIfOutOfBound(pos); }
-    if (len == 0L) { return; }
+    if (size == 0L) {
+      return;
+    }     
+    if (idx >= size) { 
+      ExcIfOutOfBound(pos);
+     }
+    if (len == 0L) { 
+      return; 
+    }
     if (len > size - idx) { len = size - idx; }
     long wrk = (len < idx) ? idx : len;
     if (wrk < size - idx) {

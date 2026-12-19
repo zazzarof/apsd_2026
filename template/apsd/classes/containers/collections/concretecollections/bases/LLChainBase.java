@@ -1,7 +1,5 @@
 package apsd.classes.containers.collections.concretecollections.bases;
 
-import java.util.Objects;
-
 import apsd.classes.containers.sequences.Vector;
 import apsd.classes.utilities.Box;
 import apsd.classes.utilities.MutableNatural;
@@ -172,23 +170,23 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
   /* ************************************************************************ */
   /* Override specific member functions from RemovableContainer               */
   /* ************************************************************************ */
-  @Override 
+  @Override
   public boolean Remove(Data dat) {
-    if (dat == null) return false;
+    if (dat == null) {
+      return false;
+    }
     final Box<LLNode<Data>> prev = new Box<>();
     return FRefIterator().ForEachForward(cur -> {
       LLNode<Data> node = cur.Get();
-      if (Objects.equals(node.Get(), dat)) {
+      if (node.Get().equals(dat)) {
         cur.Set(node.GetNext().Get());
-        if (tailref.Get() == node) { 
-          tailref.Set(prev.Get()); 
-        }
+        if (tailref.Get() == node) { tailref.Set(prev.Get()); }
         size.Decrement();
         return true;
       }
       prev.Set(node);
       return false;
-   });
+    });
   }
 
   /* ************************************************************************ */
@@ -299,11 +297,11 @@ abstract public class LLChainBase<T extends LLChainBase<T, Data>, Data> implemen
 
   @Override 
   public T SubSequence(Natural from, Natural to) {
-    long start = ExcIfOutOfBound(from);
-    long end = ExcIfOutOfBound(to);
-    if (start > end) {
-      throw new IllegalArgumentException("From index cannot be greater than to index!");
+    if (!IsInBound(from) || !IsInBound(to) || from.compareTo(to) > 0) {
+      return Empty(); 
     }
+    long start = from.ToLong();
+    long end = to.ToLong();
     T sub = Empty();
     ForwardIterator<Data> itr = FIterator();
     itr.Next(start);

@@ -16,7 +16,6 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
   }
 
   default void ShiftLeft(Natural pos,Natural num) {
-    ExcIfOutOfBound(pos);
     ShiftLeft(pos, Size(), num);
   }
 
@@ -24,9 +23,12 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
     if (end == null || num == null) {
       throw new NullPointerException("Natural cannot be null!");
     }
+    if (IsEmpty()) {
+      return;
+    }
     long size = Size().ToLong();
     long s = ExcIfOutOfBound(srt);
-    long e = end.ToLong();              // end può valere size
+    long e = end.ToLong();             
     if (e > size) {
       throw new IndexOutOfBoundsException("End index out of bounds: " + e);
     }
@@ -48,7 +50,7 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   default void ShiftLastLeft() {
     if(IsEmpty()) {
-      throw new IndexOutOfBoundsException("The vector is Empty");
+      return;
     }
     ShiftLeft(Size().Decrement());
   }
@@ -58,13 +60,15 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
   }
 
   default void ShiftRight(Natural pos,Natural num) {
-    ExcIfOutOfBound(pos);
     ShiftRight(pos, Size(), num);
   }
   
   default void ShiftRight(Natural srt, Natural end, Natural num) {
     if (end == null || num == null) {
       throw new NullPointerException("Natural cannot be null!");
+    }
+     if (IsEmpty()) {
+      return;
     }
     long size = Size().ToLong();
     long s = ExcIfOutOfBound(srt);
@@ -90,7 +94,7 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   default void ShiftLastRight() {
     if(IsEmpty()) {
-      throw new IndexOutOfBoundsException("The vector is Empty");
+      return;
     }
     ShiftRight(Size().Decrement());
   }
@@ -109,11 +113,11 @@ public interface Vector<T extends Vector<T,Data>, Data> extends ReallocableConta
 
   @Override
   default T SubSequence(Natural from, Natural to) {
-    long  start = ExcIfOutOfBound(from);
-    long end = ExcIfOutOfBound(to);
-    if (start > end) { 
-      throw new IllegalArgumentException("From index cannot be greater than to index!"); 
+    if (!IsInBound(from) || !IsInBound(to) || from.compareTo(to) > 0) {
+      return Empty(); 
     }
+    long start = from.ToLong();
+    long end = to.ToLong();
     long len = end - start + 1L;
     T sub = Empty();
     sub.Realloc(Natural.Of(len));
