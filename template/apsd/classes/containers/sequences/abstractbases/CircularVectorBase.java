@@ -76,6 +76,9 @@ abstract public class CircularVectorBase<T extends CircularVectorBase<T, Data>, 
     long idx = pos.ToLong();
     long len = num.ToLong();
     long size = Size().ToLong();
+     if (size == 0L) {
+      return;
+    }   
     long wrk = (len < idx) ? idx : len;
     if (wrk < size - idx) {
       long wrt = idx - 1;
